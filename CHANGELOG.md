@@ -7,7 +7,7 @@
     to update the actual links at the bottom of the file.
 -->
 
-### Unreleased
+### Version 4.19
 
 * Update `golang.org/x/crypto` library to support `mldsa44-ed25519` SSH keys ([PR #363])
 
