@@ -7,6 +7,10 @@
     to update the actual links at the bottom of the file.
 -->
 
+### Unreleased
+
+* Update `golang.org/x/crypto` library to support `mldsa44-ed25519` SSH keys ([PR #363])
+
 ### Version 4.18
 
 * Move VFS cache directory out of Android's cache directory ([Issue #356], [PR #357])
@@ -850,3 +854,4 @@
 [PR #353]: https://github.com/chenxiaolong/RSAF/pull/353
 [PR #357]: https://github.com/chenxiaolong/RSAF/pull/357
 [PR #358]: https://github.com/chenxiaolong/RSAF/pull/358
+[PR #363]: https://github.com/chenxiaolong/RSAF/pull/363
