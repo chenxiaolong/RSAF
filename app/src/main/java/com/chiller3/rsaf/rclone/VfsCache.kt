@@ -153,7 +153,7 @@ object VfsCache {
 
         Log.d(TAG, "Initializing VFS for remotes: $neededRemotes")
 
-        for ((remote, config) in RcloneRpc.remoteConfigs) {
+        for ([remote, config] in RcloneRpc.remoteConfigs) {
             if (!neededRemotes.remove(remote)) {
                 continue
             }

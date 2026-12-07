@@ -128,7 +128,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
             val shortcuts = mutableListOf<ShortcutInfoCompat>()
             var rank = 0
 
-            for ((remote, config) in remoteConfigs) {
+            for ([remote, config] in remoteConfigs) {
                 if (config.hardBlockedOrDefault || !config.dynamicShortcutOrDefault) {
                     continue
                 }
@@ -199,10 +199,10 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
          */
         private fun splitExt(documentIdOrName: String,
                              isDir: Boolean = false): Pair<String, String?> {
-            val (parent, name) = splitPath(documentIdOrName)
+            val [parent, name] = splitPath(documentIdOrName)
             val dot = name.lastIndexOf('.')
 
-            val (baseName, ext) = if (dot < 0 || isDir) {
+            val [baseName, ext] = if (dot < 0 || isDir) {
                 Pair(name, null)
             } else {
                 Pair(name.substring(0, dot), name.substring(dot + 1))
@@ -217,7 +217,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
             var currentDoc = documentId
 
             while (true) {
-                val (parent, name) = splitPath(currentDoc)
+                val [parent, name] = splitPath(currentDoc)
 
                 if (name.isNotEmpty()) {
                     components.add(name)
@@ -575,7 +575,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
                 flags = flags or DocumentsContract.Root.FLAG_LOCAL_ONLY
             }
 
-            for ((remote, config) in remoteConfigs) {
+            for ([remote, config] in remoteConfigs) {
                 if (config.hardBlockedOrDefault) {
                     debugLog("Skipping blocked remote: $remote")
                     continue
@@ -622,7 +622,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         sortOrder: String?,
     ): Cursor = withParcelableException {
         debugLog("queryChildDocuments($parentDocumentId, ${projection.contentToString()}, $sortOrder)")
-        val (remote, config) = remoteConfigForDocument(parentDocumentId)
+        val [remote, config] = remoteConfigForDocument(parentDocumentId)
         enforceNotBlocked(remote, config)
 
         val error = RbError()
@@ -645,7 +645,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         projection: Array<String>?,
     ): Cursor = withParcelableException {
         debugLog("queryDocument($documentId, ${projection.contentToString()})")
-        val (remote, config) = remoteConfigForDocument(documentId)
+        val [remote, config] = remoteConfigForDocument(documentId)
         enforceNotBlocked(remote, config)
 
         val error = RbError()
@@ -669,7 +669,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         debugLog("isChildDocument($parentDocumentId, $documentId)")
         val configs = RcloneRpc.remoteConfigs
         for (id in arrayOf(parentDocumentId, documentId)) {
-            val (remote, config) = remoteConfigForDocument(id, configs)
+            val [remote, config] = remoteConfigForDocument(id, configs)
             enforceNotBlocked(remote, config)
         }
 
@@ -696,7 +696,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         val configs = RcloneRpc.remoteConfigs
         for (id in arrayOf(parentDocumentId, childDocumentId)) {
             if (id != null) {
-                val (remote, config) = remoteConfigForDocument(id, configs)
+                val [remote, config] = remoteConfigForDocument(id, configs)
                 enforceNotBlocked(remote, config)
             }
         }
@@ -709,7 +709,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
             throw FileNotFoundException("$childDocumentId does not exist")
         }
 
-        val (childRemote, _) = splitRemote(childDocumentId)
+        val [childRemote, _] = splitRemote(childDocumentId)
         val actualParentDocumentId = parentDocumentId ?: childRemote
         val parentComponentIds = componentsToDocumentIds(splitComponents(actualParentDocumentId))
         val childComponentIds = componentsToDocumentIds(splitComponents(childDocumentId))
@@ -741,7 +741,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         signal: CancellationSignal?,
     ): ParcelFileDescriptor = withParcelableException {
         debugLog("openDocument($documentId, $mode, $signal)")
-        val (remote, config) = remoteConfigForDocument(documentId)
+        val [remote, config] = remoteConfigForDocument(documentId)
         enforceNotBlocked(remote, config)
 
         val pfdMode = ParcelFileDescriptor.parseMode(mode)
@@ -749,7 +749,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
             (pfdMode and flags) == flags
         }
 
-        var (fcntlMode, isWrite) = if (pfdModeHasFlags(ParcelFileDescriptor.MODE_READ_WRITE)) {
+        var [fcntlMode, isWrite] = if (pfdModeHasFlags(ParcelFileDescriptor.MODE_READ_WRITE)) {
             OsConstants.O_RDWR to true
         } else if (pfdModeHasFlags(ParcelFileDescriptor.MODE_WRITE_ONLY)) {
             OsConstants.O_WRONLY to true
@@ -812,7 +812,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         signal: CancellationSignal?,
     ): AssetFileDescriptor? = withParcelableException {
         debugLog("openDocumentThumbnail($documentId, $sizeHint, $signal)")
-        val (remote, config) = remoteConfigForDocument(documentId)
+        val [remote, config] = remoteConfigForDocument(documentId)
         enforceNotBlocked(remote, config)
 
         if (!config.thumbnailsOrDefault) {
@@ -872,7 +872,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         displayName: String,
     ): String = withParcelableException {
         debugLog("createDocument($parentDocumentId, $mimeType, $displayName)")
-        val (remote, config) = remoteConfigForDocument(parentDocumentId)
+        val [remote, config] = remoteConfigForDocument(parentDocumentId)
         enforceNotBlocked(remote, config)
 
         val isDir = mimeType == DocumentsContract.Document.MIME_TYPE_DIR
@@ -880,7 +880,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         // some applications rely on that being the case.
         val allowExt = !isDir && mimeType != MIME_TYPE_BINARY
 
-        var (baseName, ext) = splitExt(displayName, isDir)
+        var [baseName, ext] = splitExt(displayName, isDir)
         val expectedExt = if (allowExt && prefs.addFileExtension) {
             MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType)
         } else {
@@ -931,14 +931,14 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         displayName: String,
     ): String = withParcelableException {
         debugLog("renameDocument($documentId, $displayName)")
-        val (remote, config) = remoteConfigForDocument(documentId)
+        val [remote, config] = remoteConfigForDocument(documentId)
         enforceNotBlocked(remote, config)
 
         waitUntilUploadsDone(documentId)
 
         // The displayName will include the extension because our queryDocument() exposes it
-        val (parent, _) = splitPath(documentId)
-        val (baseName, ext) = splitExt(displayName, documentIsDir(documentId))
+        val [parent, _] = splitPath(documentId)
+        val [baseName, ext] = splitExt(displayName, documentIsDir(documentId))
         val base = Rcbridge.rbPathJoin(parent, baseName)
         val error = RbError()
 
@@ -959,7 +959,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
      */
     override fun deleteDocument(documentId: String) = withParcelableException {
         debugLog("deleteDocument($documentId)")
-        val (remote, config) = remoteConfigForDocument(documentId)
+        val [remote, config] = remoteConfigForDocument(documentId)
         enforceNotBlocked(remote, config)
 
         val error = RbError()
@@ -968,7 +968,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
             throw error.toException("rbDocRemove")
         }
 
-        val (parent, _) = splitPath(documentId)
+        val [parent, _] = splitPath(documentId)
         notifyChildrenChanged(parent)
 
         // DocumentsProvider calls revokeDocumentPermission() already.
@@ -981,7 +981,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         debugLog("removeDocument($documentId, $parentDocumentId)")
         val configs = RcloneRpc.remoteConfigs
         for (id in arrayOf(documentId, parentDocumentId)) {
-            val (remote, config) = remoteConfigForDocument(id, configs)
+            val [remote, config] = remoteConfigForDocument(id, configs)
             enforceNotBlocked(remote, config)
         }
 
@@ -1009,8 +1009,8 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         targetParentDocumentId: String,
         copy: Boolean,
     ): String {
-        val (sourceRemote, _) = splitRemote(sourceDocumentId)
-        val (targetRemote, _) = splitRemote(targetParentDocumentId)
+        val [sourceRemote, _] = splitRemote(sourceDocumentId)
+        val [targetRemote, _] = splitRemote(targetParentDocumentId)
         if (sourceRemote != targetRemote) {
             throw UnsupportedOperationException("Copying/moving across remotes is not supported")
         }
@@ -1026,8 +1026,8 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
             throw UnsupportedOperationException("Copying/moving must be done server-side")
         }
 
-        val (sourceParentDocumentId, fileName) = splitPath(sourceDocumentId)
-        val (baseName, ext) = splitExt(fileName, documentIsDir(sourceDocumentId))
+        val [sourceParentDocumentId, fileName] = splitPath(sourceDocumentId)
+        val [baseName, ext] = splitExt(fileName, documentIsDir(sourceDocumentId))
         val targetBaseDocumentId = Rcbridge.rbPathJoin(targetParentDocumentId, baseName)
 
         return retryUnique(targetBaseDocumentId, ext, ConflictDetection.STAT) {
@@ -1047,7 +1047,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         debugLog("copyDocument($sourceDocumentId, $targetParentDocumentId)")
         val configs = RcloneRpc.remoteConfigs
         for (id in arrayOf(sourceDocumentId, targetParentDocumentId)) {
-            val (remote, config) = remoteConfigForDocument(id, configs)
+            val [remote, config] = remoteConfigForDocument(id, configs)
             enforceNotBlocked(remote, config)
         }
 
@@ -1064,7 +1064,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         debugLog("moveDocument($sourceDocumentId, $sourceParentDocumentId, $targetParentDocumentId)")
         val configs = RcloneRpc.remoteConfigs
         for (id in arrayOf(sourceDocumentId, sourceParentDocumentId, targetParentDocumentId)) {
-            val (remote, config) = remoteConfigForDocument(id, configs)
+            val [remote, config] = remoteConfigForDocument(id, configs)
             enforceNotBlocked(remote, config)
         }
 
@@ -1199,7 +1199,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
             }
 
             if (Permissions.isInhibitingBatteryOpt(context)) {
-                val (adjOpen, adjUploading) = if (isWrite) {
+                val [adjOpen, adjUploading] = if (isWrite) {
                     Pair(0, -1)
                 } else {
                     Pair(-1, 0)
@@ -1276,7 +1276,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
             val nodes = mutableListOf<Pair<String?, VfsNode>>(null to this)
 
             for (component in components) {
-                val (_, parent) = nodes.last()
+                val [_, parent] = nodes.last()
                 val child = parent.children[component] ?: return
                 nodes.add(component to child)
             }
@@ -1289,9 +1289,9 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
                 }
             }
 
-            for ((childItem, parentItem) in nodes.asReversed().windowed(2)) {
-                val (childName, childNode) = childItem
-                val (_, parentNode) = parentItem
+            for ([childItem, parentItem] in nodes.asReversed().windowed(2)) {
+                val [childName, childNode] = childItem
+                val [_, parentNode] = parentItem
 
                 if (childNode.children.isEmpty() && childNode.count == 0) {
                     parentNode.children.remove(childName)
@@ -1302,7 +1302,7 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         }
 
         private fun toString(builder: StringBuilder, depth: Int) {
-            for ((name, node) in children.entries.sortedBy { it.key }) {
+            for ([name, node] in children.entries.sortedBy { it.key }) {
                 builder.append("  ".repeat(depth))
                 builder.append(name)
                 builder.append(" (count: ")

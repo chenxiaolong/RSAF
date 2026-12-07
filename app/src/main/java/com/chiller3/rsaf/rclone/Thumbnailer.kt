@@ -155,7 +155,7 @@ object Thumbnailer {
             ExifInterface.ORIENTATION_UNDEFINED,
         )
 
-        val (rotation, scaleX, scaleY) = when (orientation) {
+        val [rotation, scaleX, scaleY] = when (orientation) {
             ExifInterface.ORIENTATION_UNDEFINED, ExifInterface.ORIENTATION_NORMAL -> Triple(0, 1, 1)
             ExifInterface.ORIENTATION_ROTATE_90 -> Triple(90, 1, 1)
             ExifInterface.ORIENTATION_ROTATE_180 -> Triple(180, 1, 1)

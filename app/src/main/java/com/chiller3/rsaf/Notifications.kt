@@ -65,7 +65,7 @@ class Notifications(private val context: Context) {
             context.getString(R.string.notification_keep_alive_cleanup_wait_desc)
         } else {
             buildString {
-                for ((resId, count) in arrayOf(
+                for ([resId, count] in arrayOf(
                     R.plurals.notification_keep_alive_files_open_desc to state.open,
                     R.plurals.notification_keep_alive_files_uploading_desc to
                             state.syncUploading + state.asyncUploading,

@@ -71,7 +71,7 @@ class ImportExportTest {
 
         val iq = RcloneRpc.InteractiveConfiguration(remote)
         while (true) {
-            val (_, option) = iq.question ?: break
+            val [_, option] = iq.question ?: break
 
             when (option.name) {
                 "type" -> iq.submit("alias")

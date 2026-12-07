@@ -163,7 +163,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             throw IllegalStateException("Import/export status is not in progress")
         }
 
-        val (operation, success, failure) = when (state.mode) {
+        val [operation, success, failure] = when (state.mode) {
             ImportExportMode.IMPORT -> Triple(
                 RcloneConfig::importConfigurationUri,
                 SettingsAlert.ImportSucceeded,
@@ -254,7 +254,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
                 val iq = RcloneRpc.InteractiveConfiguration(INTERNAL_CACHE_REMOTE_NAME)
                 while (true) {
-                    val (_, option) = iq.question ?: break
+                    val [_, option] = iq.question ?: break
 
                     when (option.name) {
                         "type" -> iq.submit("alias")
