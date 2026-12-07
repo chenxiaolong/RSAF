@@ -414,7 +414,7 @@ private fun AnswerTextField(
             textObfuscationMode = if (showPassword) {
                 TextObfuscationMode.Visible
             } else {
-                TextObfuscationMode.RevealLastTyped
+                TextObfuscationMode.System
             },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         )

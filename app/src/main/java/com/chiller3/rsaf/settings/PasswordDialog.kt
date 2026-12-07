@@ -122,7 +122,7 @@ private fun TogglablePasswordField(
         textObfuscationMode = if (showPassword) {
             TextObfuscationMode.Visible
         } else {
-            TextObfuscationMode.RevealLastTyped
+            TextObfuscationMode.System
         },
     )
 }
