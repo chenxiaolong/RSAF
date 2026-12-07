@@ -7,7 +7,7 @@
     to update the actual links at the bottom of the file.
 -->
 
-### Unreleased
+### Version 4.20
 
 * Respect Android's setting for whether to temporarily show the last character when typing in a password field ([PR #365])
 * Update dependencies ([PR #366])
