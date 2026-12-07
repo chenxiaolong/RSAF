@@ -10,6 +10,7 @@
 ### Unreleased
 
 * Respect Android's setting for whether to temporarily show the last character when typing in a password field ([PR #365])
+* Update dependencies ([PR #366])
 
 ### Version 4.19
 
@@ -860,3 +861,4 @@
 [PR #358]: https://github.com/chenxiaolong/RSAF/pull/358
 [PR #363]: https://github.com/chenxiaolong/RSAF/pull/363
 [PR #365]: https://github.com/chenxiaolong/RSAF/pull/365
+[PR #366]: https://github.com/chenxiaolong/RSAF/pull/366
