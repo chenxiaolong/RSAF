@@ -7,6 +7,10 @@
     to update the actual links at the bottom of the file.
 -->
 
+### Unreleased
+
+* Respect Android's setting for whether to temporarily show the last character when typing in a password field ([PR #365])
+
 ### Version 4.19
 
 * Update `golang.org/x/crypto` library to support `mldsa44-ed25519` SSH keys ([PR #363])
@@ -855,3 +859,4 @@
 [PR #357]: https://github.com/chenxiaolong/RSAF/pull/357
 [PR #358]: https://github.com/chenxiaolong/RSAF/pull/358
 [PR #363]: https://github.com/chenxiaolong/RSAF/pull/363
+[PR #365]: https://github.com/chenxiaolong/RSAF/pull/365
