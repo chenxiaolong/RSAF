@@ -7,7 +7,7 @@
     to update the actual links at the bottom of the file.
 -->
 
-### Unreleased
+### Version 4.21
 
 * Update golang to 1.27.5 ([PR #367])
   * Includes post-quantum cryptography-related improvements for TLS.
