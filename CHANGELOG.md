@@ -7,6 +7,10 @@
     to update the actual links at the bottom of the file.
 -->
 
+### Unreleased
+
+* Update rclone to 1.76.1 ([PR #368])
+
 ### Version 4.21
 
 * Update golang to 1.27.5 ([PR #367])
@@ -868,3 +872,4 @@
 [PR #365]: https://github.com/chenxiaolong/RSAF/pull/365
 [PR #366]: https://github.com/chenxiaolong/RSAF/pull/366
 [PR #367]: https://github.com/chenxiaolong/RSAF/pull/367
+[PR #368]: https://github.com/chenxiaolong/RSAF/pull/368
