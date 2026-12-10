@@ -7,7 +7,7 @@
     to update the actual links at the bottom of the file.
 -->
 
-### Unreleased
+### Version 4.22
 
 * Update rclone to 1.76.1 ([PR #368])
 
