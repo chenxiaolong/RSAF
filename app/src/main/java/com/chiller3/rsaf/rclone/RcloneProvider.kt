@@ -17,6 +17,7 @@ import android.database.MatrixCursor
 import android.graphics.Bitmap
 import android.graphics.Point
 import android.os.BadParcelableException
+import android.os.Bundle
 import android.os.CancellationSignal
 import android.os.Handler
 import android.os.HandlerThread
@@ -388,6 +389,74 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
 
         private fun <T> List<T>.startsWith(prefix: List<T>): Boolean =
             prefix.size <= size && prefix.withIndex().all { it.value == this[it.index] }
+
+        private fun enforceNotBlocked(remote: String, config: RcloneRpc.RemoteConfig) {
+            if (config.hardBlockedOrDefault) {
+                throw SecurityException("Access to remote is hard blocked: $remote")
+            }
+
+            val softBlocked = config.softBlockedOrDefault
+            if (softBlocked && AppLock.isLocked) {
+                throw FileNotFoundException("Remote inaccessible while app is locked: $remote")
+            }
+        }
+
+        /** Run [block] but only throw exceptions supported by [android.os.Parcel.writeException]. */
+        private inline fun <R> withParcelableException(fnfOk: Boolean = true, block: () -> R): R {
+            try {
+                return block()
+            } catch (e: Exception) {
+                Log.e(TAG, "Operation failed", e)
+
+                // FileNotFoundException is handled locally in DocumentsProvider. All other
+                // exceptions will be rethrown in the client app as the same type.
+
+                when (e) {
+                    // See Parcel.getExceptionCode(). These can be thrown as is.
+                    is Parcelable,
+                    is SecurityException,
+                    is BadParcelableException,
+                    is IllegalArgumentException,
+                    is NullPointerException,
+                    is IllegalStateException,
+                    is NetworkOnMainThreadException,
+                    is UnsupportedOperationException -> throw e
+
+                    is FileNotFoundException -> if (fnfOk) {
+                        throw e
+                    }
+
+                    is ErrnoException -> if (fnfOk && e.errno == OsConstants.ENOENT) {
+                        throw FileNotFoundException(e.message)
+                    } else if (e.errno == OsConstants.EINVAL) {
+                        throw IllegalArgumentException(e.message)
+                    } else if (e.errno == OsConstants.ENOSYS) {
+                        throw UnsupportedOperationException(e.message)
+                    }
+                }
+
+                throw IllegalStateException(e.message)
+            }
+        }
+
+        /**
+         * Run [block], which returns a [MatrixCursor] on success. If it throws an exception, report
+         * it through [DocumentsContract.EXTRA_ERROR] within a cursor's extras instead of actually
+         * throwing the exception.
+         */
+        private fun withExceptionAsCursorExtras(
+            columnNames: Array<String>,
+            block: () -> MatrixCursor,
+        ): MatrixCursor = try {
+            block()
+        } catch (e: Exception) {
+            Log.e(TAG, "Cursor operation failed", e)
+            MatrixCursor(columnNames, 1).apply {
+                extras = Bundle().apply {
+                    putString(DocumentsContract.EXTRA_ERROR, e.toSingleLineString())
+                }
+            }
+        }
     }
 
     private lateinit var prefs: Preferences
@@ -514,55 +583,6 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         }
     }
 
-    private fun enforceNotBlocked(remote: String, config: RcloneRpc.RemoteConfig) {
-        if (config.hardBlockedOrDefault) {
-            throw SecurityException("Access to remote is hard blocked: $remote")
-        }
-
-        val softBlocked = config.softBlockedOrDefault
-        if (softBlocked && AppLock.isLocked) {
-            throw FileNotFoundException("Remote inaccessible while app is locked: $remote")
-        }
-    }
-
-    /** Run [block] but only throw exceptions supported by [android.os.Parcel.writeException]. */
-    private inline fun <R> withParcelableException(fnfOk: Boolean = true, block: () -> R): R {
-        try {
-            return block()
-        } catch (e: Exception) {
-            Log.e(TAG, "Operation failed", e)
-
-            // FileNotFoundException is handled locally in DocumentsProvider. All other exceptions
-            // will be rethrown in the client app as the same type.
-
-            when (e) {
-                // See Parcel.getExceptionCode(). These can be thrown as is.
-                is Parcelable,
-                is SecurityException,
-                is BadParcelableException,
-                is IllegalArgumentException,
-                is NullPointerException,
-                is IllegalStateException,
-                is NetworkOnMainThreadException,
-                is UnsupportedOperationException -> throw e
-
-                is FileNotFoundException -> if (fnfOk) {
-                    throw e
-                }
-
-                is ErrnoException -> if (fnfOk && e.errno == OsConstants.ENOENT) {
-                    throw FileNotFoundException(e.message)
-                } else if (e.errno == OsConstants.EINVAL) {
-                    throw IllegalArgumentException(e.message)
-                } else if (e.errno == OsConstants.ENOSYS) {
-                    throw UnsupportedOperationException(e.message)
-                }
-            }
-
-            throw IllegalStateException(e.message)
-        }
-    }
-
     override fun queryRoots(projection: Array<String>?): Cursor = withParcelableException {
         debugLog("queryRoots(${projection.contentToString()})")
 
@@ -620,23 +640,30 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
         parentDocumentId: String,
         projection: Array<String>?,
         sortOrder: String?,
-    ): Cursor = withParcelableException {
+    ): Cursor {
         debugLog("queryChildDocuments($parentDocumentId, ${projection.contentToString()}, $sortOrder)")
-        val [remote, config] = remoteConfigForDocument(parentDocumentId)
-        enforceNotBlocked(remote, config)
 
-        val error = RbError()
-        val entries = Rcbridge.rbDocListDir(parentDocumentId, error)
-            ?: throw error.toException("rbDocListDir")
+        val projection = getDocumentProjection(projection)
 
-        return MatrixCursor(getDocumentProjection(projection), entries.size().toInt()).apply {
-            for (i in 0 until entries.size()) {
-                addRowByDirEntry(newRow(), entries.get(i), config.thumbnailsOrDefault)
+        // queryChildDocuments() is the only function where DocumentsUI allows us to show an actual
+        // error message to the user.
+        return withExceptionAsCursorExtras(projection) {
+            val [remote, config] = remoteConfigForDocument(parentDocumentId)
+            enforceNotBlocked(remote, config)
+
+            val error = RbError()
+            val entries = Rcbridge.rbDocListDir(parentDocumentId, error)
+                ?: throw error.toException("rbDocListDir")
+
+            MatrixCursor(projection, entries.size().toInt()).apply {
+                for (i in 0 until entries.size()) {
+                    addRowByDirEntry(newRow(), entries.get(i), config.thumbnailsOrDefault)
+                }
+
+                val uri = DocumentsContract.buildChildDocumentsUri(
+                    BuildConfig.DOCUMENTS_AUTHORITY, parentDocumentId)
+                setNotificationUri(context!!.contentResolver, uri)
             }
-
-            val uri = DocumentsContract.buildChildDocumentsUri(
-                BuildConfig.DOCUMENTS_AUTHORITY, parentDocumentId)
-            setNotificationUri(context!!.contentResolver, uri)
         }
     }
 
