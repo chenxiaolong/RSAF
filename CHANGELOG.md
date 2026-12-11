@@ -7,6 +7,11 @@
     to update the actual links at the bottom of the file.
 -->
 
+### Unreleased
+
+* Report error messages to DocumentsUI when listing files fails ([PR #369])
+  * This is unfortunately the only SAF operation where Android supports showing a user-facing error message.
+
 ### Version 4.22
 
 * Update rclone to 1.76.1 ([PR #368])
@@ -873,3 +878,4 @@
 [PR #366]: https://github.com/chenxiaolong/RSAF/pull/366
 [PR #367]: https://github.com/chenxiaolong/RSAF/pull/367
 [PR #368]: https://github.com/chenxiaolong/RSAF/pull/368
+[PR #369]: https://github.com/chenxiaolong/RSAF/pull/369
