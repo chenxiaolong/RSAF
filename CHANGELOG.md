@@ -7,7 +7,7 @@
     to update the actual links at the bottom of the file.
 -->
 
-### Unreleased
+### Version 4.23
 
 * Report error messages to DocumentsUI when listing files fails ([PR #369])
   * This is unfortunately the only SAF operation where Android supports showing a user-facing error message.
