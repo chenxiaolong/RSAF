@@ -1,0 +1,170 @@
+<!--
+    SPDX-FileCopyrightText: 2023-2026 Andrew Gunnerson
+    SPDX-FileCopyrightText: 2026 note18st (translation)
+    SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <!-- Preference headers -->
+    <string name="pref_header_permissions">Quyền</string>
+    <string name="pref_header_remotes">Các remote</string>
+    <string name="pref_header_remote">Remote</string>
+    <string name="pref_header_configuration">Cấu hình</string>
+    <string name="pref_header_behavior">Hành vi</string>
+    <string name="pref_header_app_lock">Khóa ứng dụng</string>
+    <string name="pref_header_advanced">Nâng cao</string>
+    <string name="pref_header_about">Giới thiệu</string>
+    <string name="pref_header_debug">Gỡ lỗi</string>
+
+    <!-- Main preferences -->
+    <string name="pref_inhibit_battery_opt_name">Tắt tối ưu hóa pin</string>
+    <string name="pref_inhibit_battery_opt_desc">Cần thiết để tải tệp lên trong nền.</string>
+    <string name="pref_allow_notifications_name">Cho phép thông báo</string>
+    <string name="pref_allow_notifications_desc">Cần thiết để hiển thị khi tệp đang được tải lên trong nền.</string>
+    <string name="pref_allow_local_network_name">Cho phép truy cập mạng cục bộ</string>
+    <string name="pref_allow_local_network_desc">Cần thiết để kết nối tới các máy chủ trong mạng cục bộ.</string>
+    <string name="pref_add_remote_name">Thêm remote</string>
+    <string name="pref_add_remote_desc">Thêm một cấu hình remote rclone mới.</string>
+    <string name="pref_import_configuration_name">Nhập cấu hình</string>
+    <string name="pref_import_configuration_desc">Nhập tệp cấu hình rclone có sẵn.</string>
+    <string name="pref_export_configuration_name">Xuất cấu hình</string>
+    <string name="pref_export_configuration_desc">Xuất cấu hình rclone hiện tại ra tệp.</string>
+    <string name="pref_add_file_extension_name">Thêm phần mở rộng tệp</string>
+    <string name="pref_add_file_extension_desc">Khi tạo tệp mới, tự động thêm phần mở rộng tương ứng với loại tệp.</string>
+    <string name="pref_pretend_local_name">Giả lập bộ nhớ cục bộ</string>
+    <string name="pref_pretend_local_desc">Hiển thị các remote rclone như bộ nhớ cục bộ đối với Storage Access Framework. Điều này giúp ép tương thích với các ứng dụng chỉ cho phép chọn tệp cục bộ.</string>
+    <string name="pref_local_storage_access_name">Cho phép truy cập bộ nhớ cục bộ</string>
+    <string name="pref_local_storage_access_desc">Cho phép các remote bọc ngoài (wrapper), như <tt>crypt</tt>, truy cập bộ nhớ cục bộ trong <tt>/sdcard</tt>.</string>
+    <string name="pref_require_auth_name">Yêu cầu xác thực</string>
+    <string name="pref_require_auth_desc">Yêu cầu mở khóa sinh trắc học hoặc mã PIN/mật khẩu màn hình khóa để xem và thay đổi cài đặt RSAF.</string>
+    <string name="pref_inactivity_timeout_name">Thời gian chờ không hoạt động</string>
+    <plurals name="pref_inactivity_timeout_desc">
+        <item quantity="other">Khóa sau %d giây kể từ khi rời khỏi ứng dụng.</item>
+    </plurals>
+    <string name="pref_lock_now_name">Khóa ngay</string>
+    <string name="pref_lock_now_desc">Khóa ứng dụng ngay lập tức thay vì chờ hết thời gian không hoạt động.</string>
+    <string name="pref_allow_backup_name">Cho phép sao lưu Android</string>
+    <string name="pref_allow_backup_desc">Cho phép sao lưu dữ liệu ứng dụng nếu Android xác nhận việc truyền tải được mã hóa đầu cuối hoặc đang truyền trực tiếp sang thiết bị khác. RSAF không thể biết chắc các điều kiện này có thực sự đúng hay không.</string>
+    <string name="pref_version_name">Phiên bản</string>
+    <string name="pref_verbose_rclone_logs_name">Nhật ký rclone chi tiết</string>
+    <string name="pref_verbose_rclone_logs_desc">Cảnh báo: Nhật ký chi tiết có thể chứa thông tin nhạy cảm, chẳng hạn như mã thông báo (token) xác thực.</string>
+    <string name="pref_save_logs_name">Lưu nhật ký</string>
+    <string name="pref_save_logs_desc">Lưu nhật ký logcat ra tệp. Lưu ý rằng nhật ký có thể chứa tên của các tệp trên remote đã được truy cập.</string>
+    <string name="pref_add_internal_cache_remote_name">Thêm remote bộ nhớ đệm nội bộ rclone</string>
+    <string name="pref_add_internal_cache_remote_desc">Thêm một remote <tt>alias</tt> mới trỏ tới thư mục bộ nhớ đệm nội bộ của rclone. Hữu ích khi khắc phục sự cố VFS.</string>
+
+    <!-- Remote preferences -->
+    <string name="pref_edit_remote_open_name">Mở remote</string>
+    <string name="pref_edit_remote_open_desc">Mở remote này trong trình quản lý tệp hệ thống.</string>
+    <string name="pref_edit_remote_configure_name">Cấu hình remote</string>
+    <string name="pref_edit_remote_configure_desc">Chạy lại trình hướng dẫn cấu hình rclone.</string>
+    <string name="pref_edit_remote_rename_name">Đổi tên remote</string>
+    <string name="pref_edit_remote_rename_desc">Đổi tên của remote này. Nếu các remote khác phụ thuộc vào remote này, chúng sẽ cần được cập nhật thủ công sang tên mới.</string>
+    <string name="pref_edit_remote_duplicate_name">Nhân bản remote</string>
+    <string name="pref_edit_remote_duplicate_desc">Tạo bản sao của remote này với cấu hình giống hệt nhau.</string>
+    <string name="pref_edit_remote_delete_name">Xóa remote</string>
+    <string name="pref_edit_remote_delete_desc">Xóa remote này khỏi cấu hình.</string>
+    <string name="pref_edit_remote_allow_external_access_name">Cho phép ứng dụng bên ngoài truy cập</string>
+    <string name="pref_edit_remote_allow_external_access_desc">Cho phép ứng dụng bên ngoài truy cập remote này thông qua trình quản lý tệp hệ thống. Không cần bật nếu remote này chỉ làm backend cho một remote khác.</string>
+    <string name="pref_edit_remote_allow_locked_access_name">Cho phép truy cập khi đang khóa</string>
+    <string name="pref_edit_remote_allow_locked_access_desc_on">Khi RSAF bị khóa, tệp vẫn khả dụng với các ứng dụng bên ngoài đã được cấp quyền truy cập.</string>
+    <string name="pref_edit_remote_allow_locked_access_desc_off">Khi RSAF bị khóa, tệp sẽ bị ẩn khỏi các ứng dụng bên ngoài và các thao tác tệp mới sẽ bị chặn. Các thao tác đang diễn ra với tệp đã mở sẵn không bị ảnh hưởng.</string>
+    <string name="pref_edit_remote_dynamic_shortcut_name">Hiển thị trong lối tắt màn hình chính</string>
+    <string name="pref_edit_remote_dynamic_shortcut_desc">Đưa remote này vào danh sách lối tắt khi nhấn giữ biểu tượng RSAF trên màn hình chính.</string>
+    <string name="pref_edit_remote_thumbnails_name">Bật ảnh thu nhỏ</string>
+    <string name="pref_edit_remote_thumbnails_desc">Cho phép hiển thị ảnh thu nhỏ cho ảnh, video và nhạc (ảnh bìa album). Việc này có thể tốn thêm lưu lượng mạng khi duyệt tệp.</string>
+    <string name="pref_edit_remote_report_usage_name">Báo cáo dung lượng hệ thống tệp</string>
+    <string name="pref_edit_remote_report_usage_desc_loading">(Đang kiểm tra xem có hỗ trợ báo cáo dung lượng hệ thống tệp hay không…)</string>
+    <string name="pref_edit_remote_report_usage_desc_supported">Báo cáo dung lượng trống và tổng dung lượng cho các ứng dụng khách. Với một số loại remote, việc này có thể làm chậm đáng kể ứng dụng khách khi tải danh sách remote.</string>
+    <string name="pref_edit_remote_report_usage_desc_unsupported">Loại remote này không hỗ trợ báo cáo dung lượng trống và tổng dung lượng.</string>
+    <string name="pref_edit_remote_vfs_options_name">Tùy chọn VFS tùy chỉnh</string>
+    <string name="pref_edit_remote_vfs_options_desc">Đặt các tùy chọn VFS tùy chỉnh của rclone được hỗ trợ bởi <tt>rclone mount</tt>.</string>
+
+    <!-- Alerts -->
+    <string name="action_details">Chi tiết</string>
+    <string name="dialog_error_details_title">Chi tiết lỗi</string>
+    <string name="alert_browser_not_found">Không có trình duyệt web nào khả dụng.</string>
+    <string name="alert_documentsui_not_found">Trình quản lý tệp tích hợp của Android (DocumentsUI) không khả dụng.</string>
+
+    <!-- Main alerts -->
+    <string name="alert_list_remotes_failure">Không thể lấy danh sách remote</string>
+    <string name="alert_add_remote_success">Đã thêm remote mới %1$s thành công</string>
+    <string name="alert_add_remote_partial">Chỉ thêm được một phần remote mới %1$s do bị gián đoạn</string>
+    <string name="alert_import_success">Đã nhập cấu hình thành công</string>
+    <string name="alert_import_failure">Nhập cấu hình thất bại</string>
+    <string name="alert_import_cancelled">Đã hủy nhập cấu hình</string>
+    <string name="alert_export_success">Đã xuất cấu hình thành công</string>
+    <string name="alert_export_failure">Xuất cấu hình thất bại</string>
+    <string name="alert_export_cancelled">Đã hủy xuất cấu hình</string>
+    <string name="alert_logcat_success">Đã lưu nhật ký vào %1$s thành công</string>
+    <string name="alert_logcat_failure">Lưu nhật ký vào %1$s thất bại</string>
+
+    <!-- Edit remote alerts -->
+    <string name="alert_edit_remote_success">Đã chỉnh sửa remote %1$s thành công</string>
+    <string name="alert_delete_remote_failure">Xóa remote %1$s thất bại</string>
+    <string name="alert_rename_remote_failure">Đổi tên remote %1$s thành %2$s thất bại</string>
+    <string name="alert_duplicate_remote_failure">Nhân bản remote %1$s thành %2$s thất bại</string>
+    <string name="alert_set_config_failure">Đặt tùy chọn cấu hình %1$s cho remote %2$s thất bại</string>
+
+    <!-- Biometric -->
+    <string name="biometric_title">Mở khóa cấu hình</string>
+    <string name="biometric_error">Lỗi xác thực sinh trắc học: %1$s</string>
+    <string name="biometric_error_cancelled">Đã hủy thao tác mở khóa</string>
+    <string name="biometric_ignore">Bỏ qua khóa ứng dụng vì thiết bị chưa thiết lập khóa màn hình</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_action_back">Quay lại</string>
+    <string name="dialog_action_next">Tiếp theo</string>
+    <string name="dialog_action_authorize">Ủy quyền</string>
+    <string name="dialog_action_proceed_anyway">Vẫn tiếp tục</string>
+    <string name="dialog_remote_name_message">Nhập tên cho remote.</string>
+    <string name="dialog_remote_name_hint">Tên remote</string>
+    <string name="dialog_add_remote_title">Thêm remote</string>
+    <string name="dialog_rename_remote_title">Đổi tên %1$s</string>
+    <string name="dialog_duplicate_remote_title">Nhân bản %1$s</string>
+    <string name="dialog_delete_remote_title">Xóa %1$s</string>
+    <string name="dialog_authorize_title">Đang chờ ủy quyền</string>
+    <string name="dialog_authorize_message_loading">Đang chờ máy chủ web rclone khởi động.</string>
+    <string name="dialog_authorize_message_url">Mở liên kết sau để ủy quyền cho rclone truy cập vào backend. Sau khi ủy quyền xong, mã thông báo sẽ tự động được điền vào màn hình trước đó.</string>
+    <string name="dialog_import_password_title">Nhập cấu hình</string>
+    <string name="dialog_import_password_message">Tệp cấu hình đã chọn được mã hóa. Nhập mật khẩu giải mã để nhập tệp.</string>
+    <string name="dialog_import_password_hint">Mật khẩu giải mã</string>
+    <string name="dialog_export_password_title">Xuất cấu hình</string>
+    <string name="dialog_export_password_message">Nhập mật khẩu để mã hóa tệp cấu hình xuất ra hoặc để trống để lưu dưới dạng văn bản thuần.</string>
+    <string name="dialog_export_password_hint">Mật khẩu mã hóa</string>
+    <string name="dialog_export_password_confirm_hint">Xác nhận mật khẩu</string>
+    <string name="dialog_inactivity_timeout_title">Thời gian chờ không hoạt động</string>
+    <string name="dialog_inactivity_timeout_message">Nhập khoảng thời gian tính bằng giây.</string>
+    <string name="dialog_vfs_cache_deletion_message">Đang có các lượt tải lên chờ xử lý có thể bị gián đoạn. Chúng sẽ bị xóa vĩnh viễn khỏi bộ nhớ đệm VFS.</string>
+
+    <!-- Interactive configuration -->
+    <string name="ic_title_add_remote">Thêm remote: %1$s</string>
+    <string name="ic_title_edit_remote">Chỉnh sửa remote: %1$s</string>
+    <string name="ic_text_box_helper_required">Giá trị không được để trống.</string>
+    <string name="ic_text_box_helper_not_required">Giá trị có thể để trống.</string>
+    <string name="ic_header_examples">Tùy chọn mẫu:</string>
+
+    <!-- VFS options dialog -->
+    <string name="vfs_options_title">Tùy chọn VFS: %1$s</string>
+    <string name="vfs_options_message">Nhập các tùy chọn VFS tùy chỉnh của rclone theo dạng <tt>key=value</tt>, mỗi tùy chọn một dòng. Khóa (key) là tham số dòng lệnh đã bỏ dấu <tt>--</tt> ở đầu và thay mọi dấu gạch nối khác bằng dấu gạch dưới. Xem <annotation type="rclone_vfs_docs">tài liệu rclone</annotation> để biết danh sách các tùy chọn khả dụng.</string>
+    <string name="vfs_options_reload_warning"><b>LƯU Ý</b>: Phải tải lại VFS để các thay đổi có hiệu lực, việc này sẽ làm gián đoạn các thao tác tệp đang diễn ra trên remote này.</string>
+    <string name="vfs_options_save_and_reload">Lưu và tải lại</string>
+    <string name="vfs_options_save_only">Chỉ lưu</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_keep_alive_name">Dịch vụ chạy nền</string>
+    <string name="notification_channel_keep_alive_desc">Giữ tiến trình hoạt động trong khi tệp đang mở hoặc đang được tải lên</string>
+    <string name="notification_channel_failure_name">Cảnh báo lỗi</string>
+    <string name="notification_channel_failure_desc">Cảnh báo khi có lỗi trong quá trình tải lên nền</string>
+    <string name="notification_keep_alive_title">Đang thực hiện thao tác tệp</string>
+    <plurals name="notification_keep_alive_files_open_desc">
+        <item quantity="other">Đang mở %d tệp</item>
+    </plurals>
+    <plurals name="notification_keep_alive_files_uploading_desc">
+        <item quantity="other">Đang tải lên %d tệp</item>
+    </plurals>
+    <plurals name="notification_keep_alive_files_pending_desc">
+        <item quantity="other">%d tệp đang chờ tải lên</item>
+    </plurals>
+    <string name="notification_keep_alive_cleanup_wait_desc">Đang chờ dọn dẹp bộ nhớ đệm VFS</string>
+    <string name="notification_background_upload_failed_title">Tải tệp lên remote thất bại</string>
+</resources>
