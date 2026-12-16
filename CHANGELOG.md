@@ -7,6 +7,10 @@
     to update the actual links at the bottom of the file.
 -->
 
+### Unreleased
+
+* Add Vietnamese translations ([PR #371])
+
 ### Version 4.23
 
 * Report error messages to DocumentsUI when listing files fails ([PR #369])
@@ -879,3 +883,4 @@
 [PR #367]: https://github.com/chenxiaolong/RSAF/pull/367
 [PR #368]: https://github.com/chenxiaolong/RSAF/pull/368
 [PR #369]: https://github.com/chenxiaolong/RSAF/pull/369
+[PR #371]: https://github.com/chenxiaolong/RSAF/pull/371
