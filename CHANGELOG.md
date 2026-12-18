@@ -7,7 +7,7 @@
     to update the actual links at the bottom of the file.
 -->
 
-### Unreleased
+### Version 4.24
 
 * Add Vietnamese translations ([PR #371])
 * Make error details dialog content scrollable ([PR #372])
