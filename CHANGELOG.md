@@ -10,6 +10,7 @@
 ### Unreleased
 
 * Add Vietnamese translations ([PR #371])
+* Make error details dialog content scrollable ([PR #372])
 
 ### Version 4.23
 
@@ -884,3 +885,4 @@
 [PR #368]: https://github.com/chenxiaolong/RSAF/pull/368
 [PR #369]: https://github.com/chenxiaolong/RSAF/pull/369
 [PR #371]: https://github.com/chenxiaolong/RSAF/pull/371
+[PR #372]: https://github.com/chenxiaolong/RSAF/pull/372
