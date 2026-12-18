@@ -238,7 +238,6 @@ object RcloneRpc {
         val metadataInfo = data.optJSONObject("MetadataInfo")?.let { MetadataInfo(it) }
     }
 
-    @Suppress("unused")
     class ProviderOptionExample(data: JSONObject) {
         val value: String = data.getString("Value")
         val help: String = data.getString("Help")
@@ -478,7 +477,7 @@ object RcloneRpc {
     /** Directly and non-interactively set config key/value pairs for a remote. */
     private fun setRemoteOptions(remote: String, options: Map<String, String?>) {
         val deleteKeys = JSONArray().apply {
-            for ((k, v) in options.entries) {
+            for ([k, v] in options.entries) {
                 if (v == null) {
                     put(k)
                 }
@@ -497,7 +496,7 @@ object RcloneRpc {
             .put("name", remote)
             .put("parameters", JSONObject()
                 .apply {
-                    for ((k, v) in options.entries) {
+                    for ([k, v] in options.entries) {
                         if (v != null) {
                             put(k, v)
                         }
@@ -580,8 +579,8 @@ object RcloneRpc {
         // Explicitly unset any legacy keys and keys that are going to be changed by this operation.
         remoteConfigsRaw[remote]
             ?.asSequence()
-            ?.filter { (key, _) -> !isKnownKey(key) || config.changesKey(key) }
-            ?.associateTo(updates) { (key, _) -> key to null }
+            ?.filter { [key, _] -> !isKnownKey(key) || config.changesKey(key) }
+            ?.associateTo(updates) { [key, _] -> key to null }
 
         updates.putAll(config.toMap())
 

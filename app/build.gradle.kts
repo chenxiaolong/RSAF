@@ -25,7 +25,7 @@ plugins {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 
@@ -135,9 +135,13 @@ val exeExt = if (isWindows) ".exe" else ""
 android {
     namespace = "com.chiller3.rsaf"
 
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     buildToolsVersion = "37.0.0"
-    ndkVersion = "29.0.14206865"
+    ndkVersion = "30.0.16248370"
 
     defaultConfig {
         applicationId = "com.chiller3.rsaf"
@@ -186,8 +190,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility(JavaVersion.VERSION_21)
-        targetCompatibility(JavaVersion.VERSION_21)
+        sourceCompatibility(JavaVersion.VERSION_25)
+        targetCompatibility(JavaVersion.VERSION_25)
     }
     buildFeatures {
         buildConfig = true
@@ -238,7 +242,7 @@ androidComponents.onVariants { variant ->
 
 kotlin {
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_21
+        jvmTarget = JvmTarget.JVM_25
     }
 }
 

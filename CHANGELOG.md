@@ -7,6 +7,66 @@
     to update the actual links at the bottom of the file.
 -->
 
+### Version 4.24
+
+* Add Vietnamese translations ([PR #371])
+* Make error details dialog content scrollable ([PR #372])
+* Update dependencies ([PR #373])
+
+### Version 4.23
+
+* Report error messages to DocumentsUI when listing files fails ([PR #369])
+  * This is unfortunately the only SAF operation where Android supports showing a user-facing error message.
+
+### Version 4.22
+
+* Update rclone to 1.76.1 ([PR #368])
+
+### Version 4.21
+
+* Update golang to 1.27.5 ([PR #367])
+  * Includes post-quantum cryptography-related improvements for TLS.
+
+### Version 4.20
+
+* Respect Android's setting for whether to temporarily show the last character when typing in a password field ([PR #365])
+* Update dependencies ([PR #366])
+
+### Version 4.19
+
+* Update `golang.org/x/crypto` library to support `mldsa44-ed25519` SSH keys ([PR #363])
+
+### Version 4.18
+
+* Move VFS cache directory out of Android's cache directory ([Issue #356], [PR #357])
+  * Prevents potential data loss from losing pending uploads if the app cache is cleared, either by the user or by Android
+* Update dependencies ([PR #358])
+
+### Version 4.17
+
+* Update rclone to 1.76.0 ([PR #353])
+
+### Version 4.16
+
+* Limit remote descriptions to 2 lines to prevent excessively long text (like with rclone's S3 backend) ([Issue #351], [PR #352])
+
+### Version 4.15
+
+* Skip computing filesystem usage info when a system app lists the remotes but doesn't ask for those fields ([PR #348])
+* Update golang to 1.27.3 for [CVE-2026-111943](https://github.com/golang/go/issues/82345) ([PR #349])
+  * Several of eMudhra's intermediate CA certificates are being distrusted due to [their private keys being trivially discoverable](https://bugzilla.mozilla.org/show_bug.cgi?id=2083449).
+
+### Version 4.14
+
+* Update rclone to 1.75.2 ([PR #346])
+
+### Version 4.13
+
+**NOTE**: Due to Google's new pricing policy, rclone will be revoking their OAuth client ID soon, which will break Google Drive and Google Photos access. See [Issue #320] for more details.
+
+* Fix opening the system file manager (DocumentsUI) to a specific directory within an rclone remote ([Issue #343], [PR #344])
+* Update dependencies ([PR #345])
+
 ### Version 4.12
 
 **NOTE**: Due to Google's new pricing policy, rclone will be revoking their OAuth client ID soon, which will break Google Drive and Google Photos access. See [Issue #320] for more details.
@@ -596,6 +656,9 @@
 [Issue #320]: https://github.com/chenxiaolong/RSAF/issues/320
 [Issue #326]: https://github.com/chenxiaolong/RSAF/issues/326
 [Issue #333]: https://github.com/chenxiaolong/RSAF/issues/333
+[Issue #343]: https://github.com/chenxiaolong/RSAF/issues/343
+[Issue #351]: https://github.com/chenxiaolong/RSAF/issues/351
+[Issue #356]: https://github.com/chenxiaolong/RSAF/issues/356
 [PR #1]: https://github.com/chenxiaolong/RSAF/pull/1
 [PR #2]: https://github.com/chenxiaolong/RSAF/pull/2
 [PR #3]: https://github.com/chenxiaolong/RSAF/pull/3
@@ -807,3 +870,21 @@
 [PR #332]: https://github.com/chenxiaolong/RSAF/pull/332
 [PR #335]: https://github.com/chenxiaolong/RSAF/pull/335
 [PR #337]: https://github.com/chenxiaolong/RSAF/pull/337
+[PR #344]: https://github.com/chenxiaolong/RSAF/pull/344
+[PR #345]: https://github.com/chenxiaolong/RSAF/pull/345
+[PR #346]: https://github.com/chenxiaolong/RSAF/pull/346
+[PR #348]: https://github.com/chenxiaolong/RSAF/pull/348
+[PR #349]: https://github.com/chenxiaolong/RSAF/pull/349
+[PR #352]: https://github.com/chenxiaolong/RSAF/pull/352
+[PR #353]: https://github.com/chenxiaolong/RSAF/pull/353
+[PR #357]: https://github.com/chenxiaolong/RSAF/pull/357
+[PR #358]: https://github.com/chenxiaolong/RSAF/pull/358
+[PR #363]: https://github.com/chenxiaolong/RSAF/pull/363
+[PR #365]: https://github.com/chenxiaolong/RSAF/pull/365
+[PR #366]: https://github.com/chenxiaolong/RSAF/pull/366
+[PR #367]: https://github.com/chenxiaolong/RSAF/pull/367
+[PR #368]: https://github.com/chenxiaolong/RSAF/pull/368
+[PR #369]: https://github.com/chenxiaolong/RSAF/pull/369
+[PR #371]: https://github.com/chenxiaolong/RSAF/pull/371
+[PR #372]: https://github.com/chenxiaolong/RSAF/pull/372
+[PR #373]: https://github.com/chenxiaolong/RSAF/pull/373

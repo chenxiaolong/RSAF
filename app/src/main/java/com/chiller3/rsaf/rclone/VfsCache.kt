@@ -32,7 +32,7 @@ object VfsCache {
     fun init(context: Context) {
         appDataDir = context.dataDir
         dataDataDir = File("/data/data", context.packageName)
-        vfsCacheDir = normalizePath(File(context.cacheDir, "rclone/vfs"))
+        vfsCacheDir = normalizePath(File(context.filesDir, "rclone/vfs"))
     }
 
     private fun normalizePath(path: File): File {
@@ -153,7 +153,7 @@ object VfsCache {
 
         Log.d(TAG, "Initializing VFS for remotes: $neededRemotes")
 
-        for ((remote, config) in RcloneRpc.remoteConfigs) {
+        for ([remote, config] in RcloneRpc.remoteConfigs) {
             if (!neededRemotes.remove(remote)) {
                 continue
             }

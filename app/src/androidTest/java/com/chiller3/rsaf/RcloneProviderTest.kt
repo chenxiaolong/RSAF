@@ -74,13 +74,13 @@ class RcloneProviderTest {
 
         private fun Uri.docBasename(): String {
             val documentId = DocumentsContract.getDocumentId(this)
-            val (_, name) = RcloneProvider.splitPath(documentId)
+            val [_, name] = RcloneProvider.splitPath(documentId)
             return name
         }
 
         private fun Uri.docParent(): Uri {
             val documentId = DocumentsContract.getDocumentId(this)
-            val (parent, _) = RcloneProvider.splitPath(documentId)
+            val [parent, _] = RcloneProvider.splitPath(documentId)
             return DocumentsContract.buildDocumentUri(authority, parent)
         }
     }
@@ -127,7 +127,7 @@ class RcloneProviderTest {
 
         val iq = RcloneRpc.InteractiveConfiguration(remote)
         while (true) {
-            val (_, option) = iq.question ?: break
+            val [_, option] = iq.question ?: break
 
             when (option.name) {
                 "type" -> iq.submit("alias")
@@ -496,7 +496,7 @@ class RcloneProviderTest {
     }
 
     fun testCreateDocument() {
-        for ((mime, name) in arrayOf(
+        for ([mime, name] in arrayOf(
             Pair(MIME_TEXT, "file"),
             Pair(MIME_DIR, "dir"),
         )) {
