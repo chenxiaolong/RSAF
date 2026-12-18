@@ -7,6 +7,10 @@
     to update the actual links at the bottom of the file.
 -->
 
+### Unreleased
+
+* Add Russian translations ([PR #340])
+
 ### Version 4.24
 
 * Add Vietnamese translations ([PR #371])
@@ -870,6 +874,7 @@
 [PR #332]: https://github.com/chenxiaolong/RSAF/pull/332
 [PR #335]: https://github.com/chenxiaolong/RSAF/pull/335
 [PR #337]: https://github.com/chenxiaolong/RSAF/pull/337
+[PR #340]: https://github.com/chenxiaolong/RSAF/pull/340
 [PR #344]: https://github.com/chenxiaolong/RSAF/pull/344
 [PR #345]: https://github.com/chenxiaolong/RSAF/pull/345
 [PR #346]: https://github.com/chenxiaolong/RSAF/pull/346
