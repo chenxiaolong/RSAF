@@ -403,9 +403,28 @@ func RbCacheClearRemote(remote string, deleteCacheDir bool) {
 		delete(vfsInstances, remote)
 	}
 
+	// cache.ClearConfig() appends the colon itself when deleting from its
+	// internal cache, but not when calling cache.ClearMappingPrefix(). It can
+	// potentially clear too much if another remove has this remote's name as a
+	// prefix.
 	parsed, err := fspath.Parse(remote)
 	if err == nil {
+		fs.Logf(remote, "Clearing fs cache: %q", parsed.Name)
 		cache.ClearConfig(parsed.Name)
+	}
+
+	// cache.remap is an internal map that maps from the fs string (remote) to
+	// the canonical name when they differ. This most frequently happens for
+	// alias remotes. However, cache.ClearMappingPrefix() is implemented such
+	// that it's removing reverse dependencies on the prefix being cleared.
+	//
+	// Calling cache.ClearMappingPrefix() for an alias remote, like what
+	// cache.ClearConfig() does, thus never actually removes the alias from
+	// remap. We have to delete by the alias target instead.
+	canonical := cache.Canonicalize(remote)
+	if canonical != remote {
+		fs.Logf(remote, "Also clearing mappings with prefix: %q", canonical)
+		cache.ClearMappingsPrefix(canonical)
 	}
 }
 
