@@ -9,6 +9,8 @@
 
 ### Unreleased
 
+* Fix reloading alias remotes when the target has been changed ([PR #375])
+  * The reload currently still needs to be manually triggered by going to "Custom VFS options" and selecting "Save and reload".
 * Add Russian translations ([PR #340])
 
 ### Version 4.24
@@ -893,3 +895,4 @@
 [PR #371]: https://github.com/chenxiaolong/RSAF/pull/371
 [PR #372]: https://github.com/chenxiaolong/RSAF/pull/372
 [PR #373]: https://github.com/chenxiaolong/RSAF/pull/373
+[PR #375]: https://github.com/chenxiaolong/RSAF/pull/375
