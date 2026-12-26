@@ -50,10 +50,13 @@ import com.chiller3.rsaf.binding.rcbridge.RbFile
 import com.chiller3.rsaf.binding.rcbridge.Rcbridge
 import com.chiller3.rsaf.extension.toException
 import com.chiller3.rsaf.extension.toSingleLineString
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
-import java.util.concurrent.Executors
+import java.util.concurrent.Semaphore
+import java.util.concurrent.SynchronousQueue
+import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
 class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreferenceChangeListener {
@@ -473,8 +476,12 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
     // consistent. It is just a dumb workaround to make some common file access patterns work. A
     // client app can absolutely still shoot itself in the foot.
     private val inUseTracker = VfsNode()
-    private val thumbnailTaskPool =
-        Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors())
+    private val thumbnailTaskPool = ThreadPoolExecutor(
+        0, Integer.MAX_VALUE,
+        5L, TimeUnit.SECONDS,
+        SynchronousQueue(),
+    )
+    private val thumbnailSemaphore = Semaphore(Runtime.getRuntime().availableProcessors())
 
     private val trustStoreListener = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -1359,31 +1366,47 @@ class RcloneProvider : DocumentsProvider(), SharedPreferences.OnSharedPreference
             // Since we're accessing the data through ProxyFd, we don't need to try and keep the
             // process alive during this process.
 
-            mediaInput.use { input ->
-                // We'll try to close with an error message if possible, in case the client is able
-                // to make use of that. There's no other way of indicating an error or that a
-                // thumbnail is unavailable. A client that doesn't check for errors will just see an
-                // empty file.
-                ParcelFileDescriptor.AutoCloseOutputStream(thumbnailOutput).use { output ->
-                    try {
-                        val bitmap = Thumbnailer.createThumbnail(
-                            input.fileDescriptor,
-                            mimeType,
-                            Size(sizeHint.x, sizeHint.y),
-                            signal,
-                        )
+            ParcelFileDescriptor.AutoCloseOutputStream(thumbnailOutput).use { output ->
+                try {
+                    val thumbnail = mediaInput.use { input ->
+                        // Only limit the concurrency on the thumbnail generation itself. We
+                        // intentionally let an unlimited number of threads write to the output to
+                        // deal with client apps that don't close their end of the pipe quickly.
+                        thumbnailSemaphore.acquire()
 
                         try {
-                            signal?.throwIfCanceled()
+                            val bitmap = Thumbnailer.createThumbnail(
+                                input.fileDescriptor,
+                                mimeType,
+                                Size(sizeHint.x, sizeHint.y),
+                                signal,
+                            )
 
-                            bitmap.compress(Bitmap.CompressFormat.PNG, 0, output)
+                            try {
+                                signal?.throwIfCanceled()
+
+                                ByteArrayOutputStream().apply {
+                                    bitmap.compress(Bitmap.CompressFormat.PNG, 0, this)
+                                }
+                            } finally {
+                                bitmap.recycle()
+                            }
                         } finally {
-                            bitmap.recycle()
+                            thumbnailSemaphore.release()
                         }
-                    } catch (e: Exception) {
-                        Log.w(TAG, "Failed to generate thumbnail", e)
-                        thumbnailOutput.closeWithError(e.toSingleLineString())
                     }
+
+                    signal?.throwIfCanceled()
+
+                    thumbnail.writeTo(output)
+                } catch (e: Exception) {
+                    Log.w(TAG, "Failed to generate thumbnail", e)
+
+                    // We'll try to close with an error message if possible, in case the client is
+                    // able to make use of that. There's no other way of indicating an error or that
+                    // a thumbnail is unavailable. A client that doesn't check for errors will just
+                    // see an empty file.
+                    thumbnailOutput.closeWithError(e.toSingleLineString())
                 }
             }
         }
